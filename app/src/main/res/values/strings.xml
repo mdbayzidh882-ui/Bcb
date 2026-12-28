@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Auto Caption</string>
+    <string name="action_reload">Reload studio</string>
+</resources>

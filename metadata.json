@@ -1,0 +1,6 @@
+{
+  "name": "Auto Caption",
+  "description": "Offline-first browser Whisper auto-caption studio for Bengali, English, and Hindi videos with custom styles, animations, live text editing, video export, and SRT download.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

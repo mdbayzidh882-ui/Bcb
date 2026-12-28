@@ -1,0 +1,1581 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>অটো ক্যাপশন স্টুডিও</title>
+  <meta name="theme-color" content="#0b0c14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0c14;
+      --bg-deep: #111324;
+      --card: rgba(20, 22, 38, 0.72);
+      --card-border: rgba(123, 92, 255, 0.28);
+      --surface: rgba(13, 15, 28, 0.86);
+      --border: #383d66;
+      --ink: #f3f5ff;
+      --muted: #9fa7cf;
+      --cyan: #22e6ff;
+      --violet: #7b5cff;
+      --amber: #ffb627;
+      --danger: #ff6b81;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background: var(--bg);
+    }
+
+    body {
+      position: relative;
+      margin: 0 auto;
+      max-width: 560px;
+      min-height: 100vh;
+      padding: 14px 16px 44px;
+      color: var(--ink);
+      overflow-x: hidden;
+      font: 15px/1.55 "Noto Sans Bengali", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(ellipse 90% 42% at 50% -6%, rgba(123, 92, 255, 0.26), transparent 68%),
+        radial-gradient(ellipse 75% 38% at 105% 24%, rgba(34, 230, 255, 0.16), transparent 64%),
+        radial-gradient(ellipse 70% 45% at -10% 78%, rgba(102, 56, 251, 0.16), transparent 65%),
+        linear-gradient(180deg, #0b0c14 0%, #101224 45%, #0c0e19 100%);
+      background-attachment: fixed;
+    }
+
+    /* Ambient animated aurora orbs behind cards */
+    .cosmos-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .aurora {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(68px);
+      opacity: 0.42;
+      will-change: transform;
+    }
+
+    .aurora.one {
+      width: 280px;
+      height: 280px;
+      top: -90px;
+      left: -80px;
+      background: radial-gradient(circle, #6b38fb 0%, rgba(107, 56, 251, 0) 72%);
+      animation: driftOne 16s ease-in-out infinite alternate;
+    }
+
+    .aurora.two {
+      width: 260px;
+      height: 260px;
+      top: 18%;
+      right: -95px;
+      background: radial-gradient(circle, #1ce8ff 0%, rgba(28, 232, 255, 0) 72%);
+      animation: driftTwo 19s ease-in-out infinite alternate;
+    }
+
+    .aurora.three {
+      width: 240px;
+      height: 240px;
+      bottom: -80px;
+      left: 22%;
+      background: radial-gradient(circle, #5338ff 0%, rgba(34, 230, 255, 0.25) 45%, transparent 74%);
+      opacity: 0.28;
+      animation: driftOne 22s ease-in-out infinite alternate-reverse;
+    }
+
+    /* Subtle creator-grid texture */
+    .grid-mesh {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(162, 180, 255, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(ellipse 90% 65% at 50% 18%, #000 35%, transparent 92%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 65% at 50% 18%, #000 35%, transparent 92%);
+      opacity: 0.5;
+    }
+
+    @keyframes driftOne {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(34px, 42px) scale(1.12); }
+    }
+
+    @keyframes driftTwo {
+      0% { transform: translate(0, 0) scale(1.05); }
+      100% { transform: translate(-36px, 50px) scale(0.92); }
+    }
+
+    @keyframes spinHalo {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Unique Cosmic Studio Profile Hero Card */
+    .profile-hero {
+      position: relative;
+      border-radius: 24px;
+      padding: 18px 16px 16px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(30, 32, 58, 0.84) 0%, rgba(16, 18, 34, 0.90) 100%);
+      border: 1px solid rgba(90, 210, 255, 0.24);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .profile-hero::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 18% 20%, rgba(123, 92, 255, 0.24), transparent 45%),
+                  radial-gradient(circle at 86% 18%, rgba(34, 230, 255, 0.22), transparent 46%);
+      pointer-events: none;
+    }
+
+    .profile-top {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-orb-wrap {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      padding: 2.5px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      box-shadow:
+        0 0 24px rgba(34, 230, 255, 0.28),
+        0 0 36px rgba(123, 92, 255, 0.24);
+    }
+
+    .logo-orb-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(from 0deg, #7b5cff, #22e6ff, #4f7cff, #7b5cff);
+      animation: spinHalo 8s linear infinite;
+    }
+
+    .logo-orb-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 19px;
+      overflow: hidden;
+      background: #1b1c20;
+      display: block;
+    }
+
+    .logo-orb-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .profile-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--cyan);
+      margin-bottom: 3px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .profile-info h1 {
+      margin: 0;
+      font-size: 1.42rem;
+      line-height: 1.2;
+      font-weight: 800;
+      background: linear-gradient(95deg, #ffffff 10%, #bceeff 62%, #b9a4ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .profile-info p {
+      margin: 3px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .profile-badges {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(159, 167, 207, 0.14);
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #dfe6ff;
+      background: rgba(123, 92, 255, 0.16);
+      border: 1px solid rgba(123, 92, 255, 0.34);
+    }
+
+    .badge-chip.cyan {
+      color: #b8f6ff;
+      background: rgba(34, 230, 255, 0.12);
+      border-color: rgba(34, 230, 255, 0.34);
+    }
+
+    .badge-chip.amber {
+      color: #ffe3a3;
+      background: rgba(255, 182, 39, 0.12);
+      border-color: rgba(255, 182, 39, 0.34);
+    }
+
+    /* Glass Studio Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 16px;
+      margin-top: 12px;
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 5px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    label:first-child {
+      margin-top: 0;
+    }
+
+    input[type="text"],
+    select,
+    button {
+      width: 100%;
+      font: inherit;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    select:disabled,
+    input:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .file-drop {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      padding: 20px 14px;
+      border: 1.8px dashed rgba(34, 230, 255, 0.65);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(123, 92, 255, 0.16), transparent 65%),
+        rgba(11, 13, 24, 0.65);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .file-drop.disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .file-drop input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .upload-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(123, 92, 255, 0.28), rgba(34, 230, 255, 0.22));
+      border: 1px solid rgba(34, 230, 255, 0.35);
+      margin-bottom: 2px;
+    }
+
+    .file-drop strong {
+      font-size: 0.95rem;
+      color: var(--cyan);
+    }
+
+    .file-drop span {
+      font-size: 0.8rem;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .video-meta {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-chip {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 230, 255, 0.1);
+      border: 1px solid rgba(34, 230, 255, 0.25);
+      color: #d9f8ff;
+    }
+
+    .meta-chip.warn {
+      background: rgba(255, 107, 129, 0.16);
+      color: #ffc2cb;
+      border-color: rgba(255, 107, 129, 0.45);
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .row > * {
+      flex: 1;
+      min-width: 0;
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 48px;
+      padding: 4px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 36px;
+      accent-color: var(--cyan);
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    button {
+      margin-top: 12px;
+      border-radius: 999px;
+      border: 0;
+      background: linear-gradient(95deg, #7b5cff 0%, #22c7ff 55%, #22e6ff 100%);
+      color: #09111f;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(34, 230, 255, 0.22);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background: rgba(34, 230, 255, 0.08);
+      color: var(--ink);
+      border: 1.5px solid rgba(34, 230, 255, 0.65);
+      box-shadow: none;
+    }
+
+    button.danger {
+      background: rgba(255, 107, 129, 0.16);
+      color: #ffc2cb;
+      border: 1px solid rgba(255, 107, 129, 0.45);
+      box-shadow: none;
+    }
+
+    button.icon-btn {
+      width: 48px;
+      min-width: 48px;
+      height: 48px;
+      margin: 0;
+      padding: 0;
+      border-radius: 12px;
+      background: rgba(255, 107, 129, 0.14);
+      color: #ff94a4;
+      border: 1px solid rgba(255, 107, 129, 0.35);
+      box-shadow: none;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+    }
+
+    .status-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(15, 18, 34, 0.88);
+      border: 1px solid rgba(34, 230, 255, 0.32);
+      font-size: 0.88rem;
+      color: var(--ink);
+      backdrop-filter: blur(12px);
+    }
+
+    .status-box.error {
+      border-color: rgba(255, 107, 129, 0.55);
+      color: #ffc7d0;
+    }
+
+    .progress-track {
+      margin-top: 8px;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+      transition: width 0.2s ease;
+    }
+
+    .progress-fill.indeterminate {
+      width: 40%;
+      animation: slideIndeterminate 1.2s infinite ease-in-out;
+    }
+
+    @keyframes slideIndeterminate {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(260%); }
+    }
+
+    .canvas-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(123, 92, 255, 0.35);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      max-height: 58vh;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .player-controls {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .play-pill {
+      margin-top: 0;
+      width: auto;
+      min-width: 108px;
+      padding: 0 16px;
+      flex-shrink: 0;
+    }
+
+    .time-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      text-align: right;
+      min-width: 82px;
+    }
+
+    .style-grid {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 8px;
+      scrollbar-width: none;
+    }
+
+    .style-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .style-chip {
+      margin: 0;
+      width: auto;
+      min-width: 88px;
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: none;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .style-chip.active {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(34, 230, 255, 0.28);
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 10px;
+    }
+
+    .slider-header label {
+      margin: 0;
+    }
+
+    .slider-val {
+      font-size: 0.82rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .edit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .edit-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px;
+      border-radius: 13px;
+      background: rgba(11, 13, 24, 0.65);
+      border: 1px solid rgba(123, 92, 255, 0.26);
+    }
+
+    .edit-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .edit-item-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .edit-item-row input[type="text"] {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .jump-btn {
+      margin: 0;
+      padding: 4px 10px;
+      min-height: 32px;
+      width: auto;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(34, 230, 255, 0.12);
+      border-radius: 999px;
+      border: 1px solid rgba(34, 230, 255, 0.28);
+      box-shadow: none;
+    }
+
+    .hint {
+      margin: 10px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.48;
+      text-align: center;
+    }
+
+    video {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="cosmos-bg" aria-hidden="true">
+    <div class="aurora one"></div>
+    <div class="aurora two"></div>
+    <div class="aurora three"></div>
+    <div class="grid-mesh"></div>
+  </div>
+
+  <main>
+    <header class="profile-hero">
+      <div class="profile-top">
+        <div class="logo-orb-wrap">
+          <span class="logo-orb-inner">
+            <img src="./app-logo.png" alt="অটো ক্যাপশন স্টুডিও লোগো">
+          </span>
+        </div>
+        <div class="profile-info">
+          <div class="profile-kicker">
+            <span class="status-dot"></span>
+            <span>OFFLINE WHISPER ENGINE</span>
+          </div>
+          <h1>অটো ক্যাপশন স্টুডিও</h1>
+          <p>ভিডিওর কথা, আপনার নিখুঁত স্টাইলে</p>
+        </div>
+      </div>
+      <div class="profile-badges">
+        <span class="badge-chip cyan">বাংলা • English • हिन्दी</span>
+        <span class="badge-chip">লোকাল Whisper AI</span>
+        <span class="badge-chip amber">১০০% ফ্রি • নো API</span>
+      </div>
+    </header>
+
+    <section class="card" aria-label="ভিডিও নির্বাচন">
+      <label class="file-drop" id="fileDrop" for="file">
+        <input type="file" id="file" accept="video/*">
+        <span class="upload-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 16V4M12 4L7.5 8.5M12 4L16.5 8.5" stroke="#22e6ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 17V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V17" stroke="#b9a4ff" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <strong id="fileTitle">ভিডিও বাছাই করুন (৩০ সে. – ১ মি.)</strong>
+        <span id="fileSub">MP4, WebM বা MOV ভিডিও নির্বাচন করুন</span>
+      </label>
+      <div id="videoMeta" class="video-meta" hidden></div>
+
+      <div class="row">
+        <div>
+          <label for="lang">ভিডিওর ভাষা</label>
+          <select id="lang">
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+          </select>
+        </div>
+        <div>
+          <label for="model">মডেলের মান</label>
+          <select id="model">
+            <option value="tiny">অতি দ্রুত (~40 MB)</option>
+            <option value="base" selected>দ্রুত ও ভালো (~75 MB)</option>
+            <option value="small">উচ্চ মান (~250 MB)</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="go" disabled>ক্যাপশন বানান</button>
+      <p class="hint">
+        কোনো API Key বা পেইড সার্ভিস নেই। প্রথমবার মডেল ডাউনলোড হয়ে ফোনেই সেভ থাকবে।
+      </p>
+    </section>
+
+    <div id="statusBox" class="status-box" role="status" aria-live="polite" hidden>
+      <div id="statusText"></div>
+      <div id="progressTrack" class="progress-track" hidden>
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <video id="v" playsinline webkit-playsinline preload="auto"></video>
+
+    <section id="studio" class="card" hidden>
+      <h2 class="section-title">
+        <span>প্রিভিউ ও স্টাইল স্টুডিও</span>
+      </h2>
+
+      <div class="canvas-wrap">
+        <canvas id="c"></canvas>
+      </div>
+
+      <div class="player-controls">
+        <button id="play" class="play-pill">চালান</button>
+        <input type="range" id="seek" min="0" max="100" step="0.05" value="0" aria-label="ভিডিওর সময়">
+        <span id="timeLabel" class="time-label">0:00 / 0:00</span>
+      </div>
+
+      <label>ক্যাপশন স্টাইল</label>
+      <div id="styleChips" class="style-grid" role="group" aria-label="ক্যাপশন স্টাইল"></div>
+
+      <div class="row">
+        <div>
+          <label for="len">প্রতি লাইনে শব্দ</label>
+          <select id="len">
+            <option value="1">১ শব্দ</option>
+            <option value="3" selected>ছোট (৩ শব্দ)</option>
+            <option value="5">মাঝারি (৫ শব্দ)</option>
+            <option value="7">বড় (৭ শব্দ)</option>
+          </select>
+        </div>
+        <div>
+          <label for="anim">অ্যানিমেশন</label>
+          <select id="anim">
+            <option value="pop">পপ (Pop)</option>
+            <option value="fade">ফেড (Fade)</option>
+            <option value="slide">স্লাইড (Slide)</option>
+            <option value="none">নেই</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="color">লেখার রং</label>
+          <input type="color" id="color">
+        </div>
+        <div>
+          <label for="hi">হাইলাইট রং</label>
+          <input type="color" id="hi">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="kar">বলা শব্দ রঙিন</label>
+          <select id="kar">
+            <option value="1" selected>হ্যাঁ (কারাওকে)</option>
+            <option value="">না</option>
+          </select>
+        </div>
+        <div>
+          <label for="bgToggle">ব্যাকগ্রাউন্ড বক্স</label>
+          <select id="bgToggle">
+            <option value="auto" selected>স্টাইল অনুযায়ী</option>
+            <option value="off">বন্ধ</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="slider-header">
+        <label for="size">লেখার সাইজ</label>
+        <span id="sizeVal" class="slider-val">7%</span>
+      </div>
+      <input type="range" id="size" min="4" max="12" step="0.5" value="7">
+
+      <div class="slider-header">
+        <label for="pos">অবস্থান (উপর থেকে নিচে)</label>
+        <span id="posVal" class="slider-val">78%</span>
+      </div>
+      <input type="range" id="pos" min="10" max="90" step="1" value="78">
+
+      <label>লেখা ঠিক করুন (যেকোনো লাইন এডিট করুন)</label>
+      <div id="edit" class="edit-list"></div>
+
+      <button id="save">ক্যাপশনসহ ভিডিও সেভ করুন</button>
+      <button id="cancelSave" class="danger" hidden>সেভ বাতিল করুন</button>
+      <button id="srt" class="secondary">SRT সাবটাইটেল নামান</button>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const v = $('v');
+    const c = $('c');
+    const g = c.getContext('2d');
+
+    // [নাম, লেখা, হাইলাইট, বাক্সের রং, আউটলাইন]
+    const STYLES = [
+      ['ক্লাসিক', '#ffffff', '#ffd400', '', '#000000'],
+      ['হলুদ', '#ffe600', '#ffffff', '', '#000000'],
+      ['ডার্ক বক্স', '#ffffff', '#ffb627', 'rgba(0,0,0,0.78)', ''],
+      ['হালকা বক্স', '#111111', '#d6006c', 'rgba(255,255,255,0.92)', ''],
+      ['নিয়ন', '#39ff14', '#ff2bd6', '', '#06130a'],
+      ['গাঢ় নীল', '#ffffff', '#22e6ff', 'rgba(12,24,80,0.90)', ''],
+      ['গোলাপি', '#ffffff', '#fff275', 'rgba(214,0,108,0.90)', ''],
+    ];
+
+    let selectedStyle = 0;
+    let file = null;
+    let videoUrl = null;
+    let words = [];
+    let lines = [];
+    let busy = false;
+    let exporting = false;
+    let exportRecorder = null;
+    let exportCancelled = false;
+    let audioCtx = null;
+    let audioDest = null;
+    let mediaSrc = null;
+    let wakeLock = null;
+    let isSeeking = false;
+    let worker = null;
+
+    function setControlsLocked(locked) {
+      $('file').disabled = locked;
+      $('fileDrop').classList.toggle('disabled', locked);
+      $('lang').disabled = locked;
+      $('model').disabled = locked;
+      $('go').disabled = locked || !file;
+    }
+
+    function setKeepScreenOn(on) {
+      if (window.AndroidBridge && typeof window.AndroidBridge.setKeepScreenOn === 'function') {
+        try { window.AndroidBridge.setKeepScreenOn(!!on); } catch (_) {}
+      }
+      if (on && navigator.wakeLock?.request) {
+        navigator.wakeLock.request('screen').then((wl) => { wakeLock = wl; }).catch(() => {});
+      } else if (!on && wakeLock) {
+        wakeLock.release().catch(() => {});
+        wakeLock = null;
+      }
+    }
+
+    function setStatus(msg, { isError = false, percent = undefined, showBar = false } = {}) {
+      const box = $('statusBox');
+      const text = $('statusText');
+      const track = $('progressTrack');
+      const fill = $('progressFill');
+
+      if (!msg) {
+        box.hidden = true;
+        return;
+      }
+      box.hidden = false;
+      box.classList.toggle('error', isError);
+      text.textContent = msg;
+
+      if (showBar) {
+        track.hidden = false;
+        if (percent === null || percent === undefined) {
+          fill.classList.add('indeterminate');
+          fill.style.width = '40%';
+        } else {
+          fill.classList.remove('indeterminate');
+          fill.style.width = `${Math.min(100, Math.max(0, percent))}%`;
+        }
+      } else {
+        track.hidden = true;
+        fill.classList.remove('indeterminate');
+        fill.style.width = '0%';
+      }
+    }
+
+    function fmtClock(sec) {
+      const s = Number.isFinite(sec) && sec > 0 ? Math.floor(sec) : 0;
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${String(r).padStart(2, '0')}`;
+    }
+
+    function fmtSrtTime(sec) {
+      const totalMs = Math.max(0, Math.round((Number.isFinite(sec) ? sec : 0) * 1000));
+      const ms = totalMs % 1000;
+      const totalSec = Math.floor(totalMs / 1000);
+      const s = totalSec % 60;
+      const totalMin = Math.floor(totalSec / 60);
+      const m = totalMin % 60;
+      const h = Math.floor(totalMin / 60);
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')},${String(ms).padStart(3, '0')}`;
+    }
+
+    function buildStyleChips() {
+      const wrap = $('styleChips');
+      wrap.replaceChildren(...STYLES.map((s, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'style-chip' + (i === selectedStyle ? ' active' : '');
+        btn.textContent = s[0];
+        btn.style.color = s[1];
+        btn.style.background = s[3] || '#171929';
+        if (s[4]) {
+          btn.style.textShadow = `1px 1px 0 ${s[4]}, -1px -1px 0 ${s[4]}, 1px -1px 0 ${s[4]}, -1px 1px 0 ${s[4]}`;
+        }
+        btn.onclick = () => {
+          selectedStyle = i;
+          $('color').value = s[1];
+          $('hi').value = s[2];
+          wrap.querySelectorAll('.style-chip').forEach((el, idx) => {
+            el.classList.toggle('active', idx === i);
+          });
+        };
+        return btn;
+      }));
+      $('color').value = STYLES[0][1];
+      $('hi').value = STYLES[0][2];
+    }
+    buildStyleChips();
+
+    function initWorker() {
+      if (worker) return worker;
+      worker = new Worker('./whisper-worker.js', { type: 'module' });
+      worker.onerror = (e) => {
+        fail(e?.message || 'Whisper ওয়ার্কার চালু হয়নি');
+      };
+      worker.onmessage = ({ data: d }) => {
+        if (!d) return;
+        if (d.type === 'status') {
+          setStatus(d.msg, { showBar: true, percent: null });
+          return;
+        }
+        if (d.type === 'progress') {
+          setStatus(d.msg, { showBar: true, percent: d.percent });
+          return;
+        }
+        if (d.type === 'error') {
+          fail(d.error || 'অজানা ত্রুটি');
+          return;
+        }
+        if (d.type === 'done') {
+          const chunks = Array.isArray(d.chunks) ? d.chunks : [];
+          words = chunks
+            .filter((x) => x && typeof x.text === 'string' && x.text.trim())
+            .map((x) => ({
+              t: x.text.trim(),
+              s: Number.isFinite(x.timestamp?.[0]) ? x.timestamp[0] : 0,
+              e: Number.isFinite(x.timestamp?.[1]) ? x.timestamp[1] : (Number.isFinite(x.timestamp?.[0]) ? x.timestamp[0] + 0.45 : 0.45),
+            }));
+
+          busy = false;
+          setKeepScreenOn(false);
+          setControlsLocked(false);
+
+          if (!words.length) {
+            setStatus('কোনো কথা পাওয়া যায়নি। অন্য ভাষা বেছে আবার চেষ্টা করুন।', { isError: true });
+            return;
+          }
+
+          setStatus('ক্যাপশন তৈরি হয়ে গেছে! নিচে স্টাইল বেছে নিন বা লেখা ঠিক করুন।');
+          $('studio').hidden = false;
+          groupWords();
+          $('studio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+      return worker;
+    }
+
+    function fail(msg) {
+      busy = false;
+      setKeepScreenOn(false);
+      setControlsLocked(false);
+      setStatus(`সমস্যা হয়েছে: ${msg}। ইন্টারনেট দেখুন বা "অতি দ্রুত" মডেল বেছে আবার চেষ্টা করুন।`, {
+        isError: true,
+        showBar: false,
+      });
+    }
+
+    async function extractMono16kAudio(videoFile) {
+      const arrayBuf = await videoFile.arrayBuffer();
+      const DecodeCtx = window.AudioContext || window.webkitAudioContext;
+      const decodeCtx = new DecodeCtx();
+      let decoded;
+      try {
+        decoded = await decodeCtx.decodeAudioData(arrayBuf);
+      } finally {
+        try { await decodeCtx.close(); } catch (_) {}
+      }
+
+      if (!decoded || decoded.length === 0 || decoded.duration <= 0) {
+        throw new Error('এই ভিডিওতে কোনো অডিও ট্র্যাক পাওয়া যায়নি');
+      }
+
+      const targetRate = 16000;
+      const targetLength = Math.max(1, Math.ceil(decoded.duration * targetRate));
+      const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      const offline = new OfflineCtx(1, targetLength, targetRate);
+
+      const monoBuf = offline.createBuffer(1, decoded.length, decoded.sampleRate);
+      const monoData = monoBuf.getChannelData(0);
+      const chCount = decoded.numberOfChannels;
+      for (let ch = 0; ch < chCount; ch++) {
+        const chData = decoded.getChannelData(ch);
+        for (let i = 0; i < decoded.length; i++) {
+          monoData[i] += chData[i] / chCount;
+        }
+      }
+
+      const src = offline.createBufferSource();
+      src.buffer = monoBuf;
+      src.connect(offline.destination);
+      src.start(0);
+
+      const rendered = await offline.startRendering();
+      return {
+        audio: rendered.getChannelData(0).slice(),
+        duration: decoded.duration,
+      };
+    }
+
+    $('file').onchange = (e) => {
+      if (busy || exporting) return;
+      const picked = e.target.files?.[0];
+      if (!picked) return;
+      file = picked;
+      if (videoUrl) {
+        URL.revokeObjectURL(videoUrl);
+        videoUrl = null;
+      }
+      videoUrl = URL.createObjectURL(file);
+      v.pause();
+      v.src = videoUrl;
+      v.load();
+
+      words = [];
+      lines = [];
+      $('studio').hidden = true;
+      $('videoMeta').hidden = true;
+      $('fileTitle').textContent = picked.name || 'ভিডিও নির্বাচিত হয়েছে';
+      const mb = (picked.size / (1024 * 1024)).toFixed(1);
+      $('fileSub').textContent = `সাইজ: ${mb} MB • পরিবর্তন করতে ট্যাপ করুন`;
+      $('go').disabled = false;
+      setStatus('');
+    };
+
+    v.onloadeddata = () => {
+      const vw = v.videoWidth || 640;
+      const vh = v.videoHeight || 360;
+      const k = Math.min(1, 1280 / Math.max(vw, vh));
+      c.width = Math.max(2, Math.floor(vw * k) & ~1);
+      c.height = Math.max(2, Math.floor(vh * k) & ~1);
+
+      const dur = Number.isFinite(v.duration) ? v.duration : 0;
+      $('seek').max = String(Math.max(0.1, dur));
+      $('seek').value = '0';
+      $('timeLabel').textContent = `0:00 / ${fmtClock(dur)}`;
+
+      const meta = $('videoMeta');
+      meta.replaceChildren();
+      const chips = [
+        { text: `দৈর্ঘ্য: ${fmtClock(dur)}`, warn: dur > 90 },
+        { text: `রেজোলিউশন: ${c.width}×${c.height}`, warn: false },
+      ];
+      if (dur > 90) {
+        chips.push({ text: 'ভিডিও বড় — ফোনে সময় লাগতে পারে', warn: true });
+      }
+      chips.forEach((info) => {
+        const span = document.createElement('span');
+        span.className = 'meta-chip' + (info.warn ? ' warn' : '');
+        span.textContent = info.text;
+        meta.appendChild(span);
+      });
+      meta.hidden = false;
+    };
+
+    v.onerror = () => {
+      if (file) {
+        setStatus('এই ভিডিও ফরম্যাটটি ব্রাউজারে চালানো যায়নি। MP4 ভিডিও দিয়ে চেষ্টা করুন।', { isError: true });
+        $('go').disabled = true;
+      }
+    };
+
+    v.onplay = () => { $('play').textContent = 'থামান'; };
+    v.onpause = () => { $('play').textContent = 'চালান'; };
+
+    $('go').onclick = async () => {
+      if (!file || busy || exporting) return;
+      busy = true;
+      setKeepScreenOn(true);
+      setControlsLocked(true);
+      setStatus('ভিডিও থেকে অডিও আলাদা ও ১৬ kHz-এ রূপান্তর করা হচ্ছে...', { showBar: true, percent: null });
+
+      try {
+        const { audio, duration } = await extractMono16kAudio(file);
+        const w = initWorker();
+        w.postMessage(
+          { audio, language: $('lang').value, size: $('model').value, duration },
+          [audio.buffer]
+        );
+      } catch (err) {
+        fail(err?.message || 'এই ভিডিওর অডিও পড়া গেল না');
+      }
+    };
+
+    function groupWords() {
+      const n = Math.max(1, parseInt($('len').value, 10) || 3);
+      lines = [];
+      let cur = null;
+      words.forEach((w, idx) => {
+        if (!cur || cur.w.length >= n || w.s - cur.e > 0.7) {
+          cur = { w: [], startIdx: idx, endIdx: idx, s: w.s, e: w.e };
+          lines.push(cur);
+        }
+        cur.w.push(w);
+        cur.endIdx = idx;
+        cur.e = Math.max(cur.s + 0.1, w.e);
+      });
+      renderEditor();
+    }
+
+    function applyLineEdit(lineIdx, newText) {
+      const line = lines[lineIdx];
+      if (!line) return;
+      const tokens = newText.trim().split(/\s+/).filter(Boolean);
+      const dur = Math.max(0.2, line.e - line.s);
+      if (tokens.length === 0) {
+        line.w = [];
+        rebuildWordsFromLines();
+        return;
+      }
+      const step = dur / tokens.length;
+      line.w = tokens.map((tok, k) => ({
+        t: tok,
+        s: line.s + k * step,
+        e: line.s + (k + 1) * step,
+      }));
+      rebuildWordsFromLines();
+    }
+
+    function rebuildWordsFromLines() {
+      const flat = [];
+      lines.forEach((l) => {
+        l.w.forEach((w) => flat.push(w));
+      });
+      words = flat;
+    }
+
+    function renderEditor() {
+      const container = $('edit');
+      container.replaceChildren(...lines.map((l, idx) => {
+        const card = document.createElement('div');
+        card.className = 'edit-item';
+
+        const top = document.createElement('div');
+        top.className = 'edit-item-top';
+
+        const timeSpan = document.createElement('span');
+        timeSpan.textContent = `${fmtClock(l.s)} – ${fmtClock(l.e)}`;
+
+        const jump = document.createElement('button');
+        jump.type = 'button';
+        jump.className = 'jump-btn';
+        jump.textContent = 'এখানে যান';
+        jump.onclick = () => {
+          v.currentTime = Math.max(0, l.s);
+        };
+
+        top.append(timeSpan, jump);
+
+        const row = document.createElement('div');
+        row.className = 'edit-item-row';
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.value = l.w.map((w) => w.t).join(' ');
+        input.setAttribute('aria-label', `ক্যাপশন লাইন ${idx + 1}`);
+        input.oninput = () => applyLineEdit(idx, input.value);
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'icon-btn';
+        del.textContent = '✕';
+        del.title = 'এই লাইন মুছুন';
+        del.setAttribute('aria-label', 'লাইন মুছুন');
+        del.onclick = () => {
+          lines.splice(idx, 1);
+          rebuildWordsFromLines();
+          renderEditor();
+        };
+
+        row.append(input, del);
+        card.append(top, row);
+        return card;
+      }));
+    }
+
+    $('len').onchange = groupWords;
+    $('size').oninput = () => { $('sizeVal').textContent = `${$('size').value}%`; };
+    $('pos').oninput = () => { $('posVal').textContent = `${$('pos').value}%`; };
+
+    $('seek').oninput = () => {
+      isSeeking = true;
+      const t = parseFloat($('seek').value);
+      if (Number.isFinite(t)) {
+        v.currentTime = t;
+        $('timeLabel').textContent = `${fmtClock(t)} / ${fmtClock(v.duration)}`;
+      }
+    };
+    $('seek').onchange = () => { isSeeking = false; };
+
+    $('play').onclick = () => {
+      if (v.paused) {
+        v.play().catch(() => {});
+      } else {
+        v.pause();
+      }
+    };
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      if (typeof ctx.roundRect === 'function') {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+        ctx.fill();
+      } else {
+        ctx.fillRect(x, y, w, h);
+      }
+    }
+
+    function draw() {
+      requestAnimationFrame(draw);
+      if (v.readyState < 2 || c.width < 2 || c.height < 2) return;
+
+      g.drawImage(v, 0, 0, c.width, c.height);
+
+      if (!isSeeking && Number.isFinite(v.duration) && v.duration > 0) {
+        $('seek').value = String(v.currentTime);
+        $('timeLabel').textContent = `${fmtClock(v.currentTime)} / ${fmtClock(v.duration)}`;
+      }
+
+      if (exporting && Number.isFinite(v.duration) && v.duration > 0) {
+        const pct = Math.min(99, Math.round((v.currentTime / v.duration) * 100));
+        setStatus(`ভিডিও সেভ হচ্ছে... ${pct}% (শেষ হওয়া পর্যন্ত অপেক্ষা করুন)`, {
+          showBar: true,
+          percent: pct,
+        });
+      }
+
+      const t = v.currentTime;
+      const l = lines.find((item) => item.w.length > 0 && t >= item.s && t < item.e + 0.15);
+      if (!l) return;
+
+      const st = STYLES[selectedStyle];
+      const fs = Math.min(c.width, c.height) * (parseFloat($('size').value) || 7) / 100;
+      g.font = `800 ${fs}px "Noto Sans Bengali","Noto Sans Devanagari",sans-serif`;
+      g.textBaseline = 'middle';
+      g.lineJoin = 'round';
+      g.miterLimit = 2;
+
+      const gap = g.measureText(' ').width;
+      const rows = [{ w: [], n: 0 }];
+      for (const w of l.w) {
+        const m = g.measureText(w.t).width;
+        let r = rows[rows.length - 1];
+        if (r.w.length && r.n + gap + m > c.width * 0.88) {
+          r = { w: [], n: 0 };
+          rows.push(r);
+        }
+        r.n += (r.w.length ? gap : 0) + m;
+        r.w.push([w, m]);
+      }
+
+      const p = Math.min(1, Math.max(0, (t - l.s) / 0.18));
+      const easeOut = 1 - Math.pow(1 - p, 3);
+      const anim = $('anim').value;
+      const y0 = c.height * (parseFloat($('pos').value) || 78) / 100;
+      const useBg = $('bgToggle').value !== 'off' && !!st[3];
+      const useKar = $('kar').value === '1';
+      const baseColor = $('color').value;
+      const hiColor = $('hi').value;
+
+      g.save();
+      g.translate(c.width / 2, y0);
+      if (anim === 'pop') {
+        const k = 0.72 + 0.28 * easeOut;
+        g.scale(k, k);
+      } else if (anim === 'fade') {
+        g.globalAlpha = easeOut;
+      } else if (anim === 'slide') {
+        g.translate(0, (1 - easeOut) * fs * 0.9);
+      }
+
+      rows.forEach((r, i) => {
+        const y = (i - (rows.length - 1) / 2) * fs * 1.48;
+        let x = -r.n / 2;
+
+        if (useBg) {
+          g.fillStyle = st[3];
+          drawRoundedRect(g, x - fs * 0.34, y - fs * 0.74, r.n + fs * 0.68, fs * 1.48, fs * 0.24);
+        }
+
+        for (const [w, m] of r.w) {
+          if (st[4]) {
+            g.strokeStyle = st[4];
+            g.lineWidth = fs * 0.18;
+            g.strokeText(w.t, x, y);
+          }
+          g.fillStyle = useKar && t >= w.s && t < w.e ? hiColor : baseColor;
+          g.fillText(w.t, x, y);
+          x += m + gap;
+        }
+      });
+
+      g.restore();
+    }
+    requestAnimationFrame(draw);
+
+    async function downloadBlob(blob, fileName) {
+      if (window.AndroidBridge && typeof window.AndroidBridge.beginSave === 'function') {
+        const id = window.AndroidBridge.beginSave(fileName, blob.type || 'application/octet-stream');
+        if (!id) throw new Error('ফাইল সেভ শুরু করা যায়নি');
+        const chunkSize = 512 * 1024;
+        const reader = new FileReader();
+        for (let offset = 0; offset < blob.size; offset += chunkSize) {
+          const slice = blob.slice(offset, offset + chunkSize);
+          const dataUrl = await new Promise((resolve, reject) => {
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(reader.error || new Error('ফাইল পড়া যায়নি'));
+            reader.readAsDataURL(slice);
+          });
+          const comma = String(dataUrl).indexOf(',');
+          const b64 = comma >= 0 ? String(dataUrl).slice(comma + 1) : String(dataUrl);
+          window.AndroidBridge.appendSaveChunk(id, b64);
+        }
+        window.AndroidBridge.finishSave(id);
+        return;
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }
+
+    function pickSupportedMimeType() {
+      if (typeof MediaRecorder === 'undefined') return '';
+      const candidates = [
+        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+        'video/mp4',
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp8,opus',
+        'video/webm',
+      ];
+      return candidates.find((t) => MediaRecorder.isTypeSupported?.(t)) || '';
+    }
+
+    async function seekToStart() {
+      v.pause();
+      if (v.currentTime <= 0.05) return;
+      await new Promise((resolve) => {
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          v.removeEventListener('seeked', finish);
+          resolve();
+        };
+        v.addEventListener('seeked', finish);
+        setTimeout(finish, 1200);
+        v.currentTime = 0;
+      });
+    }
+
+    function resetExportUi() {
+      v.onended = null;
+      exportRecorder = null;
+      exporting = false;
+      setKeepScreenOn(false);
+      setControlsLocked(false);
+      $('save').disabled = false;
+      $('cancelSave').hidden = true;
+    }
+
+    $('cancelSave').onclick = () => {
+      exportCancelled = true;
+      v.pause();
+      if (exportRecorder && exportRecorder.state !== 'inactive') {
+        exportRecorder.stop();
+      }
+    };
+
+    $('save').onclick = async () => {
+      if (exporting || busy || !file || v.readyState < 2) return;
+      if (typeof c.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
+        setStatus('এই ব্রাউজারটি ভিডিও সেভ সাপোর্ট করে না। সর্বশেষ Chrome ব্যবহার করুন।', { isError: true });
+        return;
+      }
+
+      exporting = true;
+      exportCancelled = false;
+      setKeepScreenOn(true);
+      setControlsLocked(true);
+      $('save').disabled = true;
+      $('cancelSave').hidden = false;
+      setStatus('ভিডিও প্রস্তুত হচ্ছে...', { showBar: true, percent: 0 });
+
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+          audioDest = audioCtx.createMediaStreamDestination();
+          mediaSrc = audioCtx.createMediaElementSource(v);
+          mediaSrc.connect(audioDest);
+          mediaSrc.connect(audioCtx.destination);
+        }
+        await audioCtx.resume();
+        await seekToStart();
+
+        const videoTracks = c.captureStream(30).getVideoTracks();
+        const audioTracks = audioDest ? audioDest.stream.getAudioTracks() : [];
+        const stream = new MediaStream([...videoTracks, ...audioTracks]);
+
+        const mimeType = pickSupportedMimeType();
+        const options = { videoBitsPerSecond: 6_000_000 };
+        if (mimeType) options.mimeType = mimeType;
+
+        const rec = new MediaRecorder(stream, options);
+        exportRecorder = rec;
+        const parts = [];
+
+        rec.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) parts.push(ev.data);
+        };
+
+        rec.onerror = () => {
+          exportCancelled = true;
+          v.pause();
+          resetExportUi();
+          setStatus('ভিডিও সেভ করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।', { isError: true });
+        };
+
+        rec.onstop = async () => {
+          const wasCancelled = exportCancelled;
+          resetExportUi();
+
+          if (wasCancelled) {
+            setStatus('ভিডিও সেভ বাতিল করা হয়েছে।');
+            return;
+          }
+
+          try {
+            const outType = mimeType || parts[0]?.type || 'video/webm';
+            const ext = outType.includes('mp4') ? 'mp4' : 'webm';
+            const blob = new Blob(parts, { type: outType });
+            await downloadBlob(blob, `auto-caption.${ext}`);
+            setStatus(`ভিডিও সেভ হয়েছে! (auto-caption.${ext})`);
+          } catch (err) {
+            setStatus(`ফাইল সংরক্ষণ করা যায়নি: ${err?.message || 'অজানা সমস্যা'}`, { isError: true });
+          }
+        };
+
+        v.onended = () => {
+          if (rec.state !== 'inactive') rec.stop();
+        };
+
+        rec.start(250);
+        await v.play();
+      } catch (err) {
+        resetExportUi();
+        setStatus(`ভিডিও সেভ শুরু করা যায়নি: ${err?.message || 'অজানা সমস্যা'}`, { isError: true });
+      }
+    };
+
+    $('srt').onclick = async () => {
+      const activeLines = lines.filter((l) => l.w.length > 0);
+      if (!activeLines.length) {
+        setStatus('SRT নামানোর জন্য কোনো ক্যাপশন লাইন নেই।', { isError: true });
+        return;
+      }
+      const srtText = activeLines
+        .map((l, i) => `${i + 1}\n${fmtSrtTime(l.s)} --> ${fmtSrtTime(l.e)}\n${l.w.map((w) => w.t).join(' ')}\n`)
+        .join('\n');
+      try {
+        const blob = new Blob(['\uFEFF' + srtText], { type: 'text/plain;charset=utf-8' });
+        await downloadBlob(blob, 'caption.srt');
+        setStatus('SRT ফাইল সেভ হয়েছে! (caption.srt)');
+      } catch (err) {
+        setStatus(`SRT সেভ করা যায়নি: ${err?.message || 'অজানা সমস্যা'}`, { isError: true });
+      }
+    };
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.catch(() => {});
+    }
+  </script>
+</body>
+</html>
